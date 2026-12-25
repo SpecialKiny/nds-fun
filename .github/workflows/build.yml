@@ -14,14 +14,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
       - name: Install Nintendo DS development libraries
+        run: dkp-pacman -S --needed --noconfirm nds-dev
+      - name: Locate libnds build rules
         run: |
-          dkp-pacman -S --needed --noconfirm nds-dev
+          echo "Installed libnds files:"
+          dkp-pacman -Ql libnds
+          echo "Candidate build rule files:"
+          find "$DEVKITPRO" -maxdepth 4 -type f \( -name 'default_rules' -o -name 'ds_rules' -o -name 'Makefile' \) | sort | head -80
       - name: Check devkitPro toolchain
         run: |
           echo "DEVKITPRO=$DEVKITPRO"
           echo "DEVKITARM=$DEVKITARM"
-          export PATH="$DEVKITARM/bin:$PATH"
-          test -f "$DEVKITARM/ds_rules"
           command -v arm-none-eabi-gcc
       - name: Compile Monster Archive
         run: |
