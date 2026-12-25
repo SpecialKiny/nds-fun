@@ -1,0 +1,27 @@
+name: Build Nintendo DS ROM
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install Nintendo DS development libraries
+        run: |
+          pacman -Sy --noconfirm
+          pacman -S --noconfirm nds-dev
+      - name: Compile Monster Archive
+        run: make
+      - name: Upload .nds file
+        uses: actions/upload-artifact@v4
+        with:
+          name: Monster-Archive-NDS
+          path: "*.nds"
+          if-no-files-found: error
