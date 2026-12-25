@@ -13,14 +13,20 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Install Nintendo DS development libraries
+        run: |
+          dkp-pacman -S --needed --noconfirm nds-dev
       - name: Check devkitPro toolchain
         run: |
           echo "DEVKITPRO=$DEVKITPRO"
           echo "DEVKITARM=$DEVKITARM"
-          test -f "$DEVKITPRO/libnds/default_rules"
+          export PATH="$DEVKITARM/bin:$PATH"
+          test -f "$DEVKITARM/ds_rules"
           command -v arm-none-eabi-gcc
       - name: Compile Monster Archive
-        run: make
+        run: |
+          export PATH="$DEVKITARM/bin:$PATH"
+          make
       - name: Upload .nds file
         uses: actions/upload-artifact@v4
         with:
