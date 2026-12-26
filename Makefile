@@ -15,4 +15,4 @@ LDFLAGS := -specs=ds_arm9.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 LIBS := -lnds9
 LIBDIRS :=
 
-include $(DEVKITPRO)/libnds/default_rules
+include $(DEVKITARM)/ds_rules
